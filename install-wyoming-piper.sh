@@ -45,7 +45,7 @@ User=wyoming
 Group=wyoming
 WorkingDirectory=/opt/wyoming-piper
 Environment="PATH=/opt/wyoming-piper/venv/bin"
-ExecStart=/opt/wyoming-piper/venv/bin/wyoming-piper --uri tcp://0.0.0.0:10400
+ExecStart=/opt/wyoming-piper/venv/bin/wyoming-piper --uri tcp://0.0.0.0:10400 --voice en_US-lessac-medium --data-dir /opt/wyoming-piper
 Restart=on-failure
 RestartSec=5
 LimitNOFILE=65535
@@ -57,3 +57,9 @@ EOF
 echo "==> Reloading systemd and enabling service..."
 systemctl daemon-reload
 systemctl enable wyoming-piper
+systemctl restart wyoming-piper
+
+echo "==> Checking status..."
+systemctl status wyoming-piper --no-pager || true
+
+echo "✔ Wyoming Piper installation complete!"
